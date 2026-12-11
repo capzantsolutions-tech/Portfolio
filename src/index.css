@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy-deep: #05235A;
+  --color-navy-base: #0A2A66;
+  --color-royal-blue: #1257A6;
+  --color-trust-blue: #1D92D2;
+  --color-aqua-cyan: #1AA0CD;
+  --color-teal-cyan: #19A8B5;
+  --color-surface-light: #F5F8FC;
+  --color-surface-dark: #06142E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #05235A;
+    background-color: #F5F8FC;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotateX(6deg) rotateY(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(8deg) rotateY(-4deg);
+  }
+}
+
+.animate-float-ui {
+  animation: floatSlow 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
